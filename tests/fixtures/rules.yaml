@@ -1,0 +1,10 @@
+# Combined rule file covering every pattern used by the numbered tests.
+# Each test writes its own rules file into a temporary directory with exactly
+# the patterns listed in the spec.
+patterns:
+  - "(?i)password"
+  - "(?i)api[_-]?key"
+  - "(?i)token"
+  - "(?i)secret"
+mask: "[REDACTED]"
+

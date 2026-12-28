@@ -1,0 +1,23 @@
+# Default rule file for mcp-redact.
+#
+# `patterns` is a list of regular expressions. A pattern is applied to every
+# JSON object key (recursively) and to every JSON string value. When a key
+# matches, its whole value is replaced by the mask. When a string value
+# matches, the value itself is replaced by the mask.
+#
+# Matching is lexical only: it knows nothing about semantics or context.
+patterns:
+  - "(?i)password"
+  - "(?i)passwd"
+  - "(?i)secret"
+  - "(?i)api[_-]?key"
+  - "(?i)access[_-]?token"
+  - "(?i)auth[_-]?token"
+  - "(?i)client[_-]?secret"
+  - "(?i)private[_-]?key"
+  - "(?i)credential"
+  - "(?i)session[_-]?cookie"
+
+# Replacement text used for every redacted value.
+mask: "[REDACTED]"
+

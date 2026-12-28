@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-redact"
+version = "0.1.0"
+description = "Lexical, offline-safe redaction of JSON/JSONL MCP server responses through a standard I/O pipe."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+]
+authors = [{ name = "mcp-redact maintainers" }]
+keywords = ["mcp", "redaction", "secrets", "json", "cli"]
+
+[project.scripts]
+mcp-redact = "mcp_redact.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
